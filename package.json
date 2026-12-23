@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "description": "Mini project for Innovation Management - track innovation ideas from submission to implementation",
+  "main": "src/server.js",
+  "name": "innovation-idea-tracker",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/smoke.js"
+  },
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

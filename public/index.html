@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovation Idea Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <div>
+      <h1>&#128161; Innovation Idea Tracker</h1>
+      <p class="subtitle">Mini project &ndash; Innovation Management</p>
+      <nav class="top-nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#add-idea">Add idea</a>
+        <a href="#ideas">Ideas</a>
+      </nav>
+    </div>
+    <div class="role-box" id="userBox" hidden>
+      <span id="userInfo"></span>
+      <button type="button" id="logoutBtn" class="logout-btn">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card auth-card" id="authCard">
+    <h2 id="authTitle">Log in</h2>
+    <form id="loginForm">
+      <label>Username or email
+        <input type="text" id="loginName" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn">Log in</button>
+      <span id="loginMsg" class="msg"></span>
+    </form>
+    <form id="registerForm" hidden>
+      <label>Username
+        <input type="text" id="regName" autocomplete="username" required>
+      </label>
+      <label>Email
+        <input type="email" id="regEmail" autocomplete="email" required>
+      </label>
+      <label>Password (at least 6 characters)
+        <input type="password" id="regPassword" autocomplete="new-password" required>
+      </label>
+      <button type="submit" class="btn">Create account</button>
+      <span id="registerMsg" class="msg"></span>
+    </form>
+    <p class="auth-switch">
+      <span id="authSwitchText">No account yet?</span>
+      <button type="button" class="link-btn" id="authSwitch">Register</button>
+    </p>
+    <p class="demo-accounts">
+      Demo accounts for the presentation:
+      admin / admin123 &middot; reviewer / reviewer123 &middot; student / student123
+    </p>
+  </section>
+
+  <div id="appArea" hidden>
+
+  <section class="card" id="dashboard">
+    <h2>Dashboard</h2>
+    <div id="statusCards" class="status-cards"></div>
+    <div class="dash-cols">
+      <div>
+        <h3>Ideas by category</h3>
+        <ul id="categoryList" class="plain-list"></ul>
+      </div>
+      <div>
+        <h3>Top rated ideas</h3>
+        <ol id="topList" class="plain-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="add-idea">
+    <h2>Add a new idea</h2>
+    <form id="ideaForm">
+      <div class="form-row">
+        <label>Category
+          <select id="fCategory"></select>
+        </label>
+        <label>Or a new category
+          <input type="text" id="fNewCategory" placeholder="Leave empty to use the list">
+        </label>
+      </div>
+      <label>Title
+        <input type="text" id="fTitle" placeholder="Short title of the idea" required>
+      </label>
+      <label>Description
+        <textarea id="fDescription" rows="3" placeholder="Explain the problem and your idea" required></textarea>
+      </label>
+      <label>Tags (separated by commas)
+        <input type="text" id="fTags" placeholder="e.g. library, students, cost">
+      </label>
+      <button type="submit" class="btn">Submit idea</button>
+      <span id="formMsg" class="msg"></span>
+    </form>
+  </section>
+
+  <section class="card" id="ideas">
+    <h2>Ideas</h2>
+    <div class="filters">
+      <input type="text" id="searchBox" placeholder="Search by keyword...">
+      <select id="filterCategory">
+        <option value="">All categories</option>
+      </select>
+      <select id="filterStatus">
+        <option value="">All statuses</option>
+        <option>New</option>
+        <option>Under Review</option>
+        <option>Approved</option>
+        <option>Rejected</option>
+        <option>Implemented</option>
+      </select>
+    </div>
+    <div id="ideaList"></div>
+    <p id="emptyMsg" class="msg" hidden>No ideas found with these filters.</p>
+  </section>
+
+  <section class="card" id="usersCard" hidden>
+    <h2>Users and roles (admin)</h2>
+    <div id="userList"></div>
+  </section>
+
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Brahim Zemih &ndash; Faculty of Mathematics and Computer Science, University of Batna 2</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
