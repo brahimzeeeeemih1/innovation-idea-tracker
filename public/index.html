@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>Innovation Idea Tracker</title>
+<script>
+  // restore saved theme before first paint (Astryx-style light/dark)
+  try {
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,9 +29,12 @@
         <a href="#ideas">Ideas</a>
       </nav>
     </div>
-    <div class="role-box" id="userBox" hidden>
-      <span id="userInfo"></span>
-      <button type="button" id="logoutBtn" class="logout-btn">Log out</button>
+    <div class="role-box">
+      <button type="button" id="themeBtn" class="theme-btn" aria-label="Toggle dark mode">Dark</button>
+      <span id="userBox" hidden>
+        <span id="userInfo"></span>
+        <button type="button" id="logoutBtn" class="logout-btn">Log out</button>
+      </span>
     </div>
   </div>
 </header>
@@ -137,6 +150,24 @@
   <p>Brahim Zemih &ndash; Faculty of Mathematics and Computer Science, University of Batna 2</p>
 </footer>
 
+<script>
+  // light/dark toggle: flips data-theme, remembers the choice
+  (function () {
+    var btn = document.getElementById('themeBtn');
+    function current() {
+      return document.documentElement.dataset.theme ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+    function label() { btn.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    label();
+  })();
+</script>
 <script src="app.js"></script>
 </body>
 </html>

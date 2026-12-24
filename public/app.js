@@ -77,7 +77,7 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
   } else {
     const data = await res.json();
     msg.textContent = data.error || 'Login failed';
-    msg.style.color = '#b3261e';
+    msg.style.color = 'var(--color-text-error)';
   }
 });
 
@@ -100,7 +100,7 @@ document.getElementById('registerForm').addEventListener('submit', async (event)
   } else {
     const data = await res.json();
     msg.textContent = data.error || 'Registration failed';
-    msg.style.color = '#b3261e';
+    msg.style.color = 'var(--color-text-error)';
   }
 });
 
@@ -317,13 +317,13 @@ document.getElementById('ideaForm').addEventListener('submit', async (event) => 
   if (res.ok) {
     event.target.reset();
     msg.textContent = 'Idea added. Thank you!';
-    msg.style.color = '#2e7d32';
+    msg.style.color = 'var(--color-text-success)';
     await loadCategories();
     refresh();
   } else {
     const data = await res.json();
     msg.textContent = data.error || 'Something went wrong';
-    msg.style.color = '#b3261e';
+    msg.style.color = 'var(--color-text-error)';
   }
 });
 
